@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Contratos</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="stylesheet" href="css/Japp.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>GERADOR DE CONTRATOS</h1>
+            <p>Sistema de geração de contratos GERAT</p>
+        </div>
+
+        <div class="content">
+            <div class="instructions">
+                <h3>🔧 COMO USAR:</h3>
+                <p>1. Selecione o tipo de contrato desejado<br>
+                2. Clique nos campos destacados em amarelo para editá-los<br>
+                3. Preencha todas as informações necessárias<br>
+                4. Clique em "Gerar PDF" para baixar o documento</p>
+            </div>
+
+            <div class="contract-selector">
+                <h2>Selecione o Tipo de Contrato:</h2>
+                <div class="contract-buttons">
+                    
+                    <button class="contract-btn" onclick="selectContract('adjudicacao')">
+                        ⚖️ Procuração CARTORIO 
+                    </button>
+                    <button class="contract-btn" onclick="selectContract('promessa')">
+                        📋 Procuração PREFEITURA
+                    </button>
+                    <button class="contract-btn" onclick="selectContract('quitacao')">
+                        ✅ Requerimento CARTORIO
+                    </button>
+                </div>
+            </div>
+
+            
+            <!-- Procuração Cartorio -->
+            <div id="adjudicacao" class="contract-editor">
+                <div class="contract-text" id="adjudicacao-text">
+A MGI – Minas Gerais Participações S.A., pessoa jurídica de direito privado, integrante da Administração Pública Indireta, nos termos do artigo 14, § 1º, inciso V da Constituição do Minas Gerais, nos termos do disposto no artigo 23, parágrafo único, inciso II, alínea “k”, da Lei Estadual nº 24.313 de 28/04/2023; com sede na Rodovia Papa João Paulo II, 4001 –Prédio Gerais –4º andar –bairro Serra Verde –Cidade Administrativa Presidente Tancredo Neves – Belo Horizonte –MG, inscrita no CNPJ/MF sob o n.º 19.296.342/0001-29, neste ato representada por seus Diretores, nomeia e constitui seus procuradores, em conjunto ou separadamente: FERNANDO DE JESUS NUNES, portador da CI nº MG-13.603.995 – SSP/MG, CPF nº 062.949.936-07, HENRIQUE MADURO ROBERTO, portador da CI nº MG-9.055.379 – SSP/MG, CPF nº 082.635.136-00, LÍVIA MARIA RAMALHO MOURÃO, brasileira, portadora da CI MG-13.009.378 – SSP/MG, CPF nº 068.812.916-12, DIEGO ANTÔNIO DINIZ LIMA, brasileiro, portador da CI MG-15.214.617 – PC/MG, CPF nº 092.928.286-81, JULIANA ARAÚJO SOARES, portadora da CI MG-18.803.471 – SSP/MG, CPF nº 149.038.916-40, todos funcionários da outorgante e com endereço profissional na sede da empresa, aos quais concede poderes para o fim específico de representar (em) a outorgante perante o <span class="editable-field" contenteditable="true">[NOME DO CARTORIO]</span> requerer(em) a transferência do imóvel localizado na <span class="editable-field" contenteditable="true">[ENDEREÇO DO IMOVEL]</span> matriculado nesta serventia sob o <span class="editable-field" contenteditable="true">[MATRICULA DO IMOVEL]]</span> e, ainda, os poderes especiais para praticar (em) todos os atos que se façam necessários, inclusive e principalmente preencher (em) e assinar (em) formulários, declarações, recibos, bem como receber (em) as certidões requeridas, firmando o correspondente comprovante de recebimento. Fica, expressamente, vedado o substabelecimento de quaisquer dos poderes ora conferidos, seja no todo ou em parte.
+
+
+<span class="editable-field" contenteditable="true">[DATA]</span>.
+MGI Minas Gerais Participações S/A.
+
+___________________________________________
+DANIELLE CRISTINE DE FARIA 
+Diretora de Negocios
+
+___________________________________________
+WEVERTON VILAS BOAS DE CASTRO
+Diretor - Presidente
+ 
+
+ </div>
+
+                <div class="actions">
+                    <button class="btn btn-primary" onclick="generatePDF('adjudicacao')">Gerar PDF</button>
+                    <button class="btn btn-secondary" onclick="clearFields('adjudicacao')">Limpar Campos</button>
+                </div>
+            </div>
+
+            <!-- Promessa de Compra e Venda -->
+            <div id="promessa" class="contract-editor">
+                <div class="contract-text" id="promessa-text">
+A MGI – Minas Gerais Participações S.A., pessoa jurídica de direito privado, integrante da Administração Pública Indireta, nos termos do artigo 14, § 1º, inciso V da Constituição do Estado de Minas Gerais, vinculada à Secretaria de Estado de Desenvolvimento Econômico de Minas Gerais, nos termos do disposto no artigo 23, parágrafo único, inciso II, alínea “k”, da Lei Estadual nº 24.313 de 28/04/2023; com sede na Rodovia Papa João Paulo II, 4001 – Prédio Gerais – 4º andar – bairro Serra Verde – Cidade Administrativa Presidente Tancredo Neves – Belo Horizonte/MG, inscrita no CNPJ/MF sob o n.º 19.296.342/0001-29, neste ato representada por seus Diretores, nomeia e constitui seus procuradores, em conjunto ou separadamente: CARLOS ROBERTO DE ANDRADE, portador da CI nº M-5.492.578 - SSP/MG, CPF nº 766.792.766- 91, DIEGO ANTÔNIO DINIZ LIMA, portador da CI nº MG-15.214.617 – PC/MG, CPF nº 092.928.286-81, JULIANA ARAÚJO SOARES, portadora da CI nº MG-18.803.471 – SSP/MG, CPF nº 149.038.916-40, FERNANDO DE JESUS NUNES, portador da CI nº MG-13.603.995 – SSP/MG, CPF nº 062.949.936-07, HENRIQUE MADURO ROBERTO, portador da CI nº MG-9.055.379 – SSP/MG, CPF nº 082.635.136-00, LIVIA MARIA RAMALHO MOURÃO, portadora da CI nº MG-13.009.378 – SSP/MG, CPF nº 068.812.916-12, todos os funcionários da outorgante com endereço profissional na sede da empresa, aos quais concede poderes para o fim específico de representar(em) a outorgante perante a <span class="editable-field" contenteditable="true">[NOME DA PREFEITURA]</span> em solicitação de informação tributária, alteração cadastral, informação sobre Índice Cadastral e emissão de guias das taxas imobiliárias de coleta de resíduos sólidos urbanos, transferência (ITBI) e IPTU dos imóveis cadastrados nos índices <span class="editable-field" contenteditable="true">[INDICIE CADASTRAL]</span>  registrados nos cartórios do <span class="editable-field" contenteditable="true">[NOME DO CARTORIO]</span> e ainda, os poderes especiais para praticar (em) todos os atos que se façam necessários, inclusive e principalmente preencher (em) e assinar (em) formulários, declarações, recibos, dar quitação, bem como receber (em) as certidões requeridas, firmando o correspondente comprovante de recebimento. Fica, expressamente, vedado o substabelecimento de quaisquer dos poderes ora conferidos, seja no todo ou em parte.
+
+<span class="editable-field" contenteditable="true">[DATA]</span>
+
+MGI - Minas Gerais Participações S.A.
+
+
+_________________________________          
+NILMA ALVES DOS SANTOS 
+Diretora Adminitrativa-Financeira e de relação com Investidores
+
+________________________________
+WEVERTON VILAS BOAS DE CASTRO
+Diretor - Presidente                                        
+
+</div>
+
+                <div class="actions">
+                    <button class="btn btn-primary" onclick="generatePDF('promessa')">Gerar PDF</button>
+                    <button class="btn btn-secondary" onclick="clearFields('promessa')"> Limpar Campos</button>
+                </div>
+            </div>
+
+            <!-- Termo de Quitação -->
+            <div id="quitacao" class="contract-editor">
+                <div class="contract-text" id="quitacao-text">
+GERAT/CT- <span class="editable-field" contenteditable="true">[NUMERO DO CT]</span>
+<span class="editable-field" contenteditable="true">[NOME DO CARTORIO]</span>
+
+Senhor Oficial,
+ESTADO DE MINAS GERAIS, pessoa jurídica de direito público interno, com sede na Cidade Administrativa Presidente Tancredo Neves, situado na Rodovia Prefeito Américo Gianetti, 4001 – Bairro Serra Verde – Belo Horizonte – Minas Gerais, representado pelo seu mandatário, MGI – MINAS GERAIS PARTICIPAÇÕES S.A., pessoa jurídica integrante da Administração Pública Indireta do Estado de Minas Gerais, nos termos do artigo 14, § 1°, inciso V, da Constituição do Estado de Minas Gerais, vinculada à Secretaria de Estado de Fazenda, nos termos do disposto no artigo 34, § 2º, inciso II, alínea “c”, da Lei Delegada 23.304, de 30/05/2019, estabelecida na Rodovia Papa João Paulo II, 4001, - Prédio Gerais - 4º andar – bairro Serra Verde – Cidade Administrativa Presidente Tancredo Neves, nesta Cidade, inscrita no CNPJ sob n.º 19.296.342/0001-29 e conforme a Resoluções 4329 de 01 de julho de 2011, que delega competência a MGI, representar o Poder Executivo Estadual no que refere à administração e negociação dos ativos originários do processo de extinção dos Bancos Estaduais (MINASCAIXA, BEMGE E CREDIREAL) e 5463 de 15 abril de 2021, que delega a competência para representar o Estado nos contratos, ajustes e instrumentos congêneres decorrentes da aplicação da Lei nº 13.439 de 30 de dezembro de 1990 e do Decreto nº 41.123 de 14 de junho de 2000, neste ato representada por seus diretores. Vem requerer a transferência do imóvel <span class="editable-field" contenteditable="true">[NUMERO DE MATRICULA]</span> localizado na <span class="editable-field" contenteditable="true">[ENDEREÇO DE IMOVEL]</span> conforme carta de arrematação.
+
+ Da referida transferência deverá constar, também, que conforme documentação apresentados, a MGI- Minas Gerais Participações S.A, é o mandatário do Estado de Minas Gerais, para todos os fins e efeitos de direito.
+
+ Relembra, na oportunidade, que conforme preceitua o art. 22 da Lei nº 13.439, de 30/12/1999, o Estado é isento de pagamentos de taxas, custas e emolumentos incidentes sobre registro ou averbação de qualquer documento relativo a direitos, créditos e imóveis pertencentes ao Estado.
+
+ Na oportunidade, apresento-lhe protestos de elevado apreço.
+
+ Pede deferimento,
+
+____________________________       
+MGI – MINAS GERAIS PARTICIPAÇÕES S.A.
+Mandatário do Estado de Minas Gerais
+
+ 
+
+                <div class="actions">
+                    <button class="btn btn-primary" onclick="generatePDF('quitacao')">Gerar PDF</button>
+                    <button class="btn btn-secondary" onclick="clearFields('quitacao')">Limpar Campos</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/Jjs.js"></script>
+</body>
+</html>
